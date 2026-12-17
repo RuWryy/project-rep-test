@@ -1,29 +1,29 @@
-import java.util.Scanner;
-
 public class Main {
+
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        int n = scanner.nextInt();
-        int[] a = new int[n];
+        OfficeWorker Daniyar = new OfficeWorker();
+        Daniyar.age = 40;
+        Daniyar.name = "Daniyar";
+        Daniyar.position = "General CEO";
+        System.out.println(Daniyar.name);
+        System.out.println(Daniyar.age);
+        System.out.println(Daniyar.position);
 
-        for (int i = 0; i < n; i++) {
-            System.out.println("Write element " + (i + 1) + ":");
-            a[i] = scanner.nextInt();
-        }
+        OfficeWorker Beka = new OfficeWorker("Beka" , 32);
+        System.out.println(Beka.name);
+        System.out.println(Beka.age);
+        System.out.println(Beka.position);
+        Beka.toDrinkCofee();
 
-        for (int i =0;i < n - 1; i++){
-            for (int j = 0; j < n - i - 1 ; j++){
-                if (a[j] > a[j+1]){
-                    int rel = a[j];
-                    a[j] = a[j+1];
-                    a[j+1] = rel;
-                }
-            }
-
-        }
-
-        for (int i = 0; i < n; i++) {
-            System.out.print(a[i] + " ");
-        }
+        OfficeWorker Talgat = new OfficeWorker("Talgat");
+        System.out.println(Talgat.name);
+        System.out.println(Talgat.age);
+        System.out.println(Talgat.position);
+        Talgat.toDrinkCofee();
+        OfficeWorker someone = new OfficeWorker();
+        System.out.println(someone.name);
+        System.out.println(someone.age);
+        System.out.println(someone.position);
+        someone.toDrinkCofee();
     }
 }
