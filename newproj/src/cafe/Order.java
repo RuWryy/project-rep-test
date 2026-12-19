@@ -4,7 +4,7 @@ public class Order {
     private int id;
     private String name;
     private double price;
-    private boolean availible;
+    private boolean available;
     public int getId() {
         return id;
     }
@@ -14,8 +14,8 @@ public class Order {
     public double getPrice() {
         return price;
     }
-    public boolean isAvailible() {
-        return availible;
+    public boolean isAvailable() {
+        return available;
     }
     public void setId(int id) {
         this.id = id;
@@ -28,35 +28,35 @@ public class Order {
         this.price = price;
         }
         else{
-            System.out.println("Incorrect data");
+            System.out.println("Incorrect data : " + this.price);
         }
     }
-    public void setAvailible(boolean availible) {
-        this.availible = availible;
+    public void setAvailable(boolean available) {
+        this.available = available;
     }
     public Order(){
-        id = -1;
-        name = "noname";
-        price = 0;
-        availible = false;
+        this.id = -1;
+        this.name = "noname";
+        this.price = 0;
+        this.available = false;
     }
-    public Order(int id,String name,double price, boolean availible){
+    public Order(int id,String name,double price, boolean available){
         this.id = id;
         this.name = name;
         setPrice(price);
-        this.availible = availible;
+        this.available = available;
     }
-    public int availibility(){
-        if (availible){
+    public int checkAvailability(){
+        if (available){
             return this.id;
         }
         else{
-            System.out.println("Not availible dish");
+            System.out.println("Not available dish");
             return -1;
         }
     }
-    public void unavailible(){
-        this.availible = false;
+    public void makeUnavailable(){
+        this.available = false;
     }
 
 }

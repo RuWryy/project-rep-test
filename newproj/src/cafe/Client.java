@@ -33,7 +33,7 @@ public class Client {
         this.money = money;
         }
         else{
-            System.out.println("Incorrect data");
+            System.out.println("Incorrect data : "+ this.money);
         }
     }
     public void setOrdered(boolean ordered){
@@ -60,16 +60,11 @@ public class Client {
             this.ordered = true;
         }
     }
-    public double pay(){
-        if(money>=100){
-//            later there will be exact the orders price but for now its just 100
-            this.money -= 100;
-            System.out.println("You paid thanks for coming!");
-            this.ordered = false;
-        }
-        else{
-            System.out.println("Not enough money go wash dishes");
-        }
+    public double pay(double price) {
+        if (price < 0) { System.out.println("Incorrect data"); return money; }
+        if (!ordered) { System.out.println("Nothing to pay for"); return money; }
+        if (money >= price) { money -= price; ordered = false; System.out.println("You paid, thanks!"); }
+        else System.out.println("Not enough money");
         return money;
     }
 }

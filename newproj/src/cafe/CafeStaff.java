@@ -4,7 +4,7 @@ public class CafeStaff {
     private int id;
     private String name;
     private String position;
-    private boolean works;
+    private boolean working;
     private double tips;
     public int getId() {
         return id;
@@ -15,8 +15,8 @@ public class CafeStaff {
     public String getPosition() {
         return position;
     }
-    public boolean isWorks() {
-        return works;
+    public boolean isWorking() {
+        return working;
     }
     public double getTips() {
         return tips;
@@ -34,8 +34,8 @@ public class CafeStaff {
         if(tips >= 0){
         this.tips = tips;}
     }
-    public void setWorks(boolean works) {
-        this.works = works;
+    public void setWorking(boolean working) {
+        this.working = working;
     }
 
     public CafeStaff(){
@@ -43,24 +43,24 @@ public class CafeStaff {
         this.name= "unknown";
         this.position = "unknown";
         this.tips = 0;
-        this.works = false;
+        this.working = false;
     }
-    public CafeStaff(int id,String name, String position,double tips,boolean works){
+    public CafeStaff(int id,String name, String position,double tips,boolean working){
         this.id = id;
         this.name= name;
         this.position = position;
         setTips(tips);
-        this.works = works;
+        this.working = working;
     }
-    public void takeaBreak(){
-        if(works){
-            works = false;
+    public void takeABreak(){
+        if(working){
+            working = false;
         }
     }
-    public double serve(double order){
-        if(works){
-            System.out.println("hey what you want to eat?");
-            this.tips += order * 0.1;
+    public double serve(double orderPrice){
+        if(working){
+            System.out.println("Thanks for coming to our resturant");
+            this.tips += orderPrice * 0.1;
         }
         return tips;
     }
