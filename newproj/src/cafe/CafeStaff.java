@@ -59,7 +59,7 @@ public class CafeStaff {
     }
     public double serve(double orderPrice){
         if(working){
-            System.out.println("Thanks for coming to our resturant");
+            System.out.println("Thanks for coming to our restaurant");
             this.tips += orderPrice * 0.1;
         }
         return tips;
